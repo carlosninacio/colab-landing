@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CoLab · Contenido que vende</title>
+<meta name="description" content="CoLab es una agencia de contenido y estrategia digital de Cúcuta. Paquetes mensuales, planes corporativos y servicios puntuales de producción, edición y estructura de contenido.">
+<meta name="theme-color" content="#141414">
+<style>
+@font-face{font-family:'Space Grotesk';font-weight:500;font-display:swap;src:url(fonts/space-grotesk-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Space Grotesk';font-weight:600;font-display:swap;src:url(fonts/space-grotesk-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Space Grotesk';font-weight:700;font-display:swap;src:url(fonts/space-grotesk-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-weight:500;font-display:swap;src:url(fonts/inter-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-weight:600;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'League Spartan';font-weight:700;font-display:swap;src:url(fonts/league-spartan-latin-700-normal.woff2) format('woff2')}
+
+:root{
+  --ink:#141414; --ink-2:#1d1d1d; --paper:#FBF9F5; --bone:#F4F1EA; --rec:#FF3B30;
+  --muted:#5F5E5A; --muted-d:#a9a59b; --line:#E2DDD2; --line-d:#2e2e2e;
+  --ease:cubic-bezier(.23,1,.32,1);      /* ease-out fuerte: entradas */
+  --ease-io:cubic-bezier(.77,0,.175,1);  /* movimiento en pantalla */
+  --edge:clamp(20px,5vw,72px); --max:1240px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--paper);color:var(--ink);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,.sg{font-family:'Space Grotesk',sans-serif;letter-spacing:-.03em}
+a{color:inherit;text-decoration:none}
+.wrap{width:100%;max-width:calc(var(--max) + var(--edge)*2);margin:0 auto;padding:0 var(--edge)}
+section{position:relative}
+.logo{font-family:'League Spartan',sans-serif;font-weight:700;letter-spacing:-.03em;line-height:1;display:inline-flex;align-items:baseline}
+.logo i{display:inline-block;width:.24em;height:.24em;border-radius:50%;background:var(--rec);margin:0 .04em}
+.kicker{font-family:'Space Grotesk';font-weight:600;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--rec);display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.kicker:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--rec)}
+h2{font-size:clamp(38px,6vw,76px);line-height:1;font-weight:700}
+h2 em{font-style:normal;color:var(--rec)}
+.lead{font-size:clamp(17px,1.5vw,20px);color:var(--muted);max-width:56ch;margin-top:22px}
+.dark{background:var(--ink);color:var(--bone)} .dark .lead{color:var(--muted-d)}
+
+/* botones */
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:'Space Grotesk';font-weight:600;font-size:16px;padding:15px 26px;border-radius:999px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bone);cursor:pointer;transition:transform .16s var(--ease),background .2s,color .2s,border-color .2s}
+.btn:hover{background:var(--rec);border-color:var(--rec);color:#fff}
+.btn:active{transform:scale(.97)}
+.btn .ar{transition:transform .25s var(--ease)} .btn:hover .ar{transform:translateX(4px)}
+.btn.ghost{background:transparent;color:inherit;border-color:currentColor}
+.btn.ghost:hover{background:var(--bone);color:var(--ink);border-color:var(--bone)}
+.btn.red{background:var(--rec);border-color:var(--rec);color:#fff}
+.btn.red:hover{background:#fff;color:var(--ink);border-color:#fff}
+.btn.sm{padding:10px 20px;font-size:14.5px}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,backdrop-filter .3s,border-color .3s;border-bottom:1px solid transparent}
+nav.on{background:rgba(20,20,20,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line-d)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+nav .logo{font-size:30px;color:var(--bone)}
+nav ul{display:flex;gap:34px;list-style:none}
+nav ul a{font-family:'Space Grotesk';font-weight:500;font-size:15px;color:#cfcac0;position:relative;padding:6px 0;transition:color .2s}
+nav ul a:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--rec);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+nav ul a:hover{color:#fff} nav ul a:hover:after{transform:scaleX(1)}
+
+/* hero */
+.hero{background:var(--ink);color:var(--bone);min-height:100svh;display:flex;align-items:center;padding:120px 0 70px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(30px,5vw,80px);align-items:center}
+.hero h1{font-size:clamp(50px,8.4vw,128px);line-height:.92;font-weight:700}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .ln span{display:block;transform:translateY(105%);animation:up .9s var(--ease) forwards}
+.hero h1 .ln:nth-child(2) span{animation-delay:.09s} .hero h1 .ln:nth-child(3) span{animation-delay:.18s}
+.hero h1 .red{color:var(--rec)}
+.hero .sub{margin-top:30px;font-size:clamp(18px,1.7vw,22px);color:#bdb8ae;max-width:46ch;opacity:0;animation:fade .8s .5s var(--ease) forwards}
+.hero .cta{margin-top:36px;display:flex;gap:14px;flex-wrap:wrap;opacity:0;animation:fade .8s .65s var(--ease) forwards}
+@keyframes up{to{transform:none}} @keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.rec{display:inline-flex;align-items:center;gap:10px;font-family:'Space Grotesk';font-weight:600;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#bdb8ae;margin-bottom:28px;opacity:0;animation:fade .8s .05s var(--ease) forwards}
+.rec b{width:10px;height:10px;border-radius:50%;background:var(--rec);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,59,48,.55)}60%{box-shadow:0 0 0 10px rgba(255,59,48,0)}}
+
+/* parrilla animada */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;opacity:0;animation:fade 1s .4s var(--ease) forwards}
+.grid .gt{aspect-ratio:3/4;border-radius:12px;background:var(--ink-2);border:1px solid var(--line-d);position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:10px}
+.grid .gt small{font-family:'Space Grotesk';font-weight:600;font-size:11px;color:#6d6a62;letter-spacing:.08em;position:relative;z-index:1;transition:color .3s}
+.grid .gt:before{content:"";position:absolute;inset:0;background:var(--rec);transform:translateY(101%);animation:fill 7.2s var(--ease-io) infinite;animation-delay:calc(var(--i)*.38s)}
+.grid .gt:after{content:"";position:absolute;top:10px;right:10px;width:7px;height:7px;border-radius:50%;background:var(--rec);opacity:0;animation:dot 7.2s infinite;animation-delay:calc(var(--i)*.38s);z-index:1}
+@keyframes fill{0%,4%{transform:translateY(101%)}12%,44%{transform:translateY(0)}56%,100%{transform:translateY(101%)}}
+@keyframes dot{0%,12%,44%,100%{opacity:0}}
+.grid .gt.k:before{background:var(--bone)}
+.grid-cap{margin-top:16px;font-family:'Space Grotesk';font-size:13px;color:#7d7a72;display:flex;justify-content:space-between;opacity:0;animation:fade .8s .9s var(--ease) forwards}
+
+/* marquee */
+.marq{background:var(--rec);color:#fff;overflow:hidden;border-block:1px solid #000}
+.marq .tr{display:flex;width:max-content;animation:mq 38s linear infinite}
+.marq span{font-family:'Space Grotesk';font-weight:700;font-size:clamp(22px,3vw,34px);letter-spacing:-.02em;padding:16px 28px;display:flex;align-items:center;gap:56px;white-space:nowrap}
+.marq span:after{content:"";width:10px;height:10px;border-radius:50%;background:var(--ink)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* secciones */
+.pad{padding:clamp(80px,11vw,150px) 0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap;margin-bottom:clamp(44px,6vw,80px)}
+
+/* proceso */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line)}
+.step{padding:34px 34px 10px 0;position:relative}
+.step + .step{padding-left:34px;border-left:1px solid var(--line)}
+.step .n{font-family:'Space Grotesk';font-weight:700;font-size:15px;color:var(--rec);margin-bottom:46px;display:block}
+.step h3{font-size:clamp(26px,2.6vw,34px);line-height:1.05;font-weight:700;margin-bottom:12px}
+.step p{color:var(--muted);font-size:16.5px;max-width:34ch}
+.steps:before{content:"";position:absolute;left:0;right:0;top:0}
+.proc-line{height:3px;background:var(--rec);transform:scaleX(0);transform-origin:left;transition:transform 1.4s var(--ease-io);margin-top:-1px}
+.proc-line.in{transform:scaleX(1)}
+
+/* paquetes */
+.pk{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+.pk.four{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.pk.four .card{padding:30px 20px 26px}.pk.four .card h3{font-size:28px}.pk.four ul.ck{font-size:14px}.pk.four .price{font-size:clamp(30px,2.9vw,42px)}.pk.four .price small{font-size:13px}.pk.four .hl b{font-size:22px}.pk.four .hl div{padding:12px 4px 10px}.pk.four .hl span{font-size:11px}
+@media (max-width:1180px){.pk.four{grid-template-columns:repeat(2,minmax(0,1fr));max-width:860px;margin-inline:auto}.pk.four .price{font-size:clamp(40px,5vw,52px)}.pk.four .hl b{font-size:28px}}
+.card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:34px 30px 30px;display:flex;flex-direction:column;position:relative;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.card:hover{transform:translateY(-4px);box-shadow:0 22px 50px -22px rgba(20,20,20,.28)}
+.card .tag{font-family:'Space Grotesk';font-weight:600;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.card h3{font-size:34px;font-weight:700;margin:6px 0 20px;line-height:1}
+.price{font-family:'Space Grotesk';font-weight:700;font-size:clamp(44px,4.4vw,58px);letter-spacing:-.04em;line-height:1;display:flex;align-items:baseline;gap:6px}
+.price sup{font-size:.42em;font-weight:600;vertical-align:baseline;position:relative;top:-.9em;margin-right:2px}
+.price small{font-size:15px;font-weight:500;letter-spacing:0;color:var(--muted)}
+.hl{margin:24px 0 8px;display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.hl div{padding:14px 8px 12px;text-align:center}
+.hl div+div{border-left:1px solid var(--line)}
+.hl b{font-family:'Space Grotesk';font-weight:700;font-size:30px;line-height:1;display:block;letter-spacing:-.03em}
+.hl span{font-size:12px;color:var(--muted);line-height:1.25;display:block;margin-top:5px}
+ul.ck{list-style:none;margin:20px 0 28px;display:grid;align-content:start;gap:11px;font-size:15.5px;flex:1}
+ul.ck li{padding-left:28px;position:relative;line-height:1.4}
+ul.ck li:before{content:"";position:absolute;left:0;top:.2em;width:17px;height:17px;border-radius:50%;background:var(--ink)}
+ul.ck li:after{content:"";position:absolute;left:5.5px;top:calc(.2em + 4.5px);width:5px;height:8px;border:solid var(--bone);border-width:0 2px 2px 0;transform:rotate(45deg) scale(.8);transform-origin:center;margin-top:-1.5px}
+ul.ck li.x{color:var(--muted)} ul.ck li.x:before{background:var(--line)} ul.ck li.x:after{border-color:var(--muted)}
+ul.ck li.gift{font-weight:600} ul.ck li.gift:before{background:var(--rec)} ul.ck li.gift:after{border-color:#fff}
+.card .btn{justify-content:center;width:100%}
+.card.hot{background:var(--ink);color:var(--bone);border-color:var(--ink);transform:translateY(-14px)}
+.card.hot:hover{transform:translateY(-18px)}
+.card.hot .tag{color:var(--muted-d)} .card.hot .price small{color:var(--muted-d)}
+.card.hot .hl,.card.hot .hl div+div{border-color:var(--line-d)} .card.hot .hl span{color:var(--muted-d)}
+.card.hot ul.ck li:before{background:var(--bone)} .card.hot ul.ck li:after{border-color:var(--ink)}
+.card.hot ul.ck li.x:before{background:#3a3a3a} .card.hot ul.ck li.x{color:var(--muted-d)}
+.card.hot ul.ck li.gift:before{background:var(--rec)} .card.hot ul.ck li.gift:after{border-color:#fff}
+.card.hot .btn{background:var(--rec);border-color:var(--rec);color:#fff}
+.card.hot .btn:hover{background:#fff;color:var(--ink);border-color:#fff}
+.pop{position:absolute;top:-13px;left:30px;background:var(--rec);color:#fff;font-family:'Space Grotesk';font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:999px}
+.note{margin-top:34px;font-size:14.5px;color:var(--muted);display:flex;gap:10px;align-items:flex-start;max-width:80ch}
+.note:before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--rec);margin-top:8px}
+
+/* corporativo */
+.corp .pk{grid-template-columns:repeat(2,1fr);max-width:960px}
+.corp .card{background:var(--ink-2);border-color:var(--line-d);color:var(--bone)}
+.corp .card:hover{box-shadow:0 22px 50px -22px rgba(0,0,0,.8)}
+.corp .card .tag,.corp .price small,.corp .hl span{color:var(--muted-d)}
+.corp .hl,.corp .hl div+div{border-color:var(--line-d)}
+.corp ul.ck li:before{background:var(--bone)} .corp ul.ck li:after{border-color:var(--ink)}
+.corp ul.ck li.gift:before{background:var(--rec)} .corp ul.ck li.gift:after{border-color:#fff}
+.corp .card .btn{background:var(--bone);color:var(--ink);border-color:var(--bone)}
+.corp .card .btn:hover{background:var(--rec);border-color:var(--rec);color:#fff}
+.corp .card.feat{border-color:var(--rec)}
+.who{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.who span{font-family:'Space Grotesk';font-weight:500;font-size:14px;border:1px solid var(--line-d);border-radius:999px;padding:7px 16px;color:#cfcac0}
+
+/* servicios */
+.sv{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.svc{background:#fff;border:1px solid var(--line);border-radius:24px;padding:30px;display:flex;flex-direction:column;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.svc:hover{transform:translateY(-3px);box-shadow:0 20px 44px -22px rgba(20,20,20,.25)}
+.svc .ic{width:46px;height:46px;border-radius:50%;background:var(--ink);color:var(--bone);display:grid;place-items:center;margin-bottom:26px;transition:background .25s}
+.svc:hover .ic{background:var(--rec)}
+.svc h3{font-size:27px;font-weight:700;line-height:1.05}
+.svc p{color:var(--muted);font-size:15.5px;margin:10px 0 22px}
+.tiers{margin-top:auto;border-top:1px solid var(--line)}
+.tiers div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.tiers div:last-child{border-bottom:0}
+.tiers b{font-family:'Space Grotesk';font-weight:700;font-size:19px;letter-spacing:-.02em;white-space:nowrap}
+.svc.wide{grid-column:span 2;flex-direction:row;gap:30px;background:var(--ink);color:var(--bone);border-color:var(--ink);align-items:center}
+.svc.wide .ic{background:var(--rec)}
+.svc.wide p{color:var(--muted-d);max-width:44ch}
+.svc.wide .l{flex:1} .svc.wide .r{flex:none;text-align:right}
+.svc.wide .price small{color:var(--muted-d)}
+.svc.wide .price{justify-content:flex-end}
+.svc.wide ul{list-style:none;margin:18px 0 0;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:15px;color:#cfcac0}
+.svc.wide ul li:before{content:"→ ";color:var(--rec)}
+
+/* cierre */
+.end{background:var(--ink);color:var(--bone);text-align:center;overflow:hidden;padding:clamp(90px,12vw,170px) 0 0}
+.end h2{font-size:clamp(44px,8vw,116px);line-height:.95;max-width:14ch;margin:0 auto}
+.end .lead{margin:26px auto 0}
+.end .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:38px}
+.big{font-size:clamp(120px,30vw,420px);margin:clamp(50px,8vw,100px) 0 -.12em;color:#1f1f1f;justify-content:center;width:100%;user-select:none}
+.big i{background:var(--rec)}
+footer{background:var(--ink);color:var(--muted-d);border-top:1px solid var(--line-d);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:26px;padding-bottom:26px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:calc(var(--d,0)*70ms)}
+.rv.in{opacity:1;transform:none}
+.card.hot.rv.in{transform:translateY(-14px)} .card.hot.rv.in:hover{transform:translateY(-18px)}
+
+@media (max-width:980px){
+  .hero .wrap{grid-template-columns:1fr} .grid{max-width:520px}
+  .pk,.pk.four,.corp .pk,.sv{grid-template-columns:1fr;max-width:520px;margin-inline:auto}
+  .card.hot,.card.hot.rv.in{transform:none} .card.hot:hover,.card.hot.rv.in:hover{transform:translateY(-4px)}
+  .svc.wide{grid-column:auto;flex-direction:column;align-items:flex-start} .svc.wide .r{text-align:left} .svc.wide .price{justify-content:flex-start}
+  .steps{grid-template-columns:1fr} .step,.step+.step{padding:30px 0;border-left:0;border-bottom:1px solid var(--line)} .step .n{margin-bottom:18px}
+  nav ul{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .hero h1 .ln span{transform:none} .rv{opacity:1;transform:none} .marq .tr{animation:none}
+}
+
+/* portfolio */
+.pfol{background:var(--ink);color:var(--bone)}
+.pfol .lead{color:var(--muted-d)}
+.pf-meta{display:flex;flex-wrap:wrap;gap:10px 28px;margin:34px 0 38px;font-family:'Space Grotesk';font-weight:600;font-size:14px;letter-spacing:.04em;color:var(--muted-d)}
+.pf-meta b{color:var(--bone);font-weight:600}
+.pf-meta span:first-child:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--rec);margin-right:10px}
+.pf-grid{columns:3;column-gap:14px}
+.pf{break-inside:avoid;margin:0 0 14px;overflow:hidden;border-radius:14px;background:var(--ink-2)}
+.pf button{display:block;width:100%;border:0;padding:0;background:none;cursor:zoom-in}
+.pf img{display:block;width:100%;height:auto;transition:transform .6s var(--ease),filter .3s}
+.pf button:hover img{transform:scale(1.04)}
+.pf button:focus-visible{outline:3px solid var(--rec);outline-offset:-3px}
+.pf-cta{margin-top:40px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;border-top:1px solid var(--line-d);padding-top:28px}
+.pf-cta p{color:var(--muted-d);max-width:48ch}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(10,10,10,.94);display:none;align-items:center;justify-content:center;padding:24px}
+.lb.on{display:flex}
+.lb img{max-width:100%;max-height:100%;border-radius:10px;object-fit:contain}
+.lb .x{position:absolute;top:18px;right:22px;width:44px;height:44px;border-radius:50%;border:1.5px solid #fff;background:transparent;color:#fff;font-size:22px;cursor:pointer}
+.lb .x:hover{background:var(--rec);border-color:var(--rec)}
+@media(max-width:900px){.pf-grid{columns:2}}
+@media(max-width:520px){.pf-grid{columns:1}}
+
+.pf-sec{margin-top:56px}
+.cli{background:var(--paper)}
+.cli-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:44px}
+.cli-c{display:flex;flex-direction:column;gap:6px;background:var(--bone);border:1.5px solid var(--line);border-radius:20px;padding:30px 28px 26px;transition:transform .35s var(--ease),border-color .25s,background .25s}
+.cli-c:hover{transform:translateY(-4px);border-color:var(--ink);background:#fff}
+.cli-c .cn{font-family:'Space Grotesk';font-weight:700;font-size:14px;color:var(--rec);letter-spacing:.1em}
+.cli-c h3{font-size:clamp(26px,2.6vw,34px);line-height:1.05;margin-top:22px}
+.cli-c p{color:var(--muted);font-size:15.5px}
+.cli-c .h{margin-top:28px;font-family:'Space Grotesk';font-weight:600;font-size:15px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:16px}
+.cli-c .h i{font-style:normal;transition:transform .25s var(--ease)} .cli-c:hover .h i{transform:translateX(4px)}
+@media(max-width:900px){.cli-grid{grid-template-columns:1fr}}
+
+.cli-c{gap:0;padding:26px 26px 24px}
+.cli-top{display:flex;align-items:center;gap:16px}
+.ring{flex:none;width:76px;height:76px;border-radius:50%;padding:3px;background:conic-gradient(from 210deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5,#feda75);display:block}
+.ring img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid var(--bone);background:var(--bone);transition:border-color .25s}
+.cli-c:hover .ring img{border-color:#fff}
+.cli-id{display:flex;flex-direction:column;min-width:0;flex:1}
+.cli-n{font-family:'Space Grotesk';font-weight:700;font-size:clamp(20px,1.9vw,24px);letter-spacing:-.02em;line-height:1.1}
+.cli-h{font-size:14.5px;color:var(--muted);margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cli-ig{flex:none;width:38px;height:38px;border-radius:50%;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:16px;transition:background .25s,color .25s,border-color .25s,transform .35s var(--ease)}
+.cli-c:hover .cli-ig{background:var(--ink);color:#fff;border-color:var(--ink);transform:rotate(45deg)}
+.cli-cat{margin:20px 0 0;color:var(--muted);font-size:15.5px}
+.cli-st{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.cli-st dt{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-family:'Space Grotesk';font-weight:600}
+.cli-st dd{font-family:'Space Grotesk';font-weight:700;font-size:clamp(28px,3vw,38px);letter-spacing:-.03em;line-height:1.1;margin-top:2px}
+.cli-note{margin-top:22px;font-size:13px;color:var(--muted)}
+.cli-n{display:block}.vf{display:inline-block;width:20px;height:20px;margin-left:6px;vertical-align:-3px}
+</style>
+</head>
+<body>
+
+<nav id="nav"><div class="wrap">
+  <a href="#" class="logo" aria-label="CoLab">Co<i></i>lab</a>
+  <ul>
+    <li><a href="#metodo">Método</a></li><li><a href="#portfolio">Portfolio</a></li><li><a href="#clientes">Clientes</a></li><li><a href="#marcas">Paquetes</a></li><li><a href="#corporativo">Corporativo</a></li><li><a href="#servicios">Servicios</a></li>
+  </ul>
+  <a href="#contacto" class="btn red sm">Cotizar <span class="ar">→</span></a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <div class="rec"><b></b> Agencia de contenido · Cúcuta</div>
+    <h1><span class="ln"><span>Contenido</span></span><span class="ln"><span>que vende,</span></span><span class="ln"><span class="red">probado.</span></span></h1>
+    <p class="sub">Estrategia, producción y edición para marcas que quieren crecer en redes. Cada idea se prueba, se mide y se mejora, como en un laboratorio.</p>
+    <div class="cta"><a href="#marcas" class="btn red">Ver paquetes <span class="ar">→</span></a><a href="#contacto" class="btn ghost">Hablemos</a></div>
+  </div>
+  <div>
+    <div class="grid" aria-hidden="true">
+      <div class="gt" style="--i:0"><small>01</small></div><div class="gt" style="--i:5"><small>02</small></div><div class="gt k" style="--i:2"><small>03</small></div><div class="gt" style="--i:7"><small>04</small></div>
+      <div class="gt k" style="--i:4"><small>05</small></div><div class="gt" style="--i:1"><small>06</small></div><div class="gt" style="--i:6"><small>07</small></div><div class="gt k" style="--i:3"><small>08</small></div>
+      <div class="gt" style="--i:9"><small>09</small></div><div class="gt k" style="--i:10"><small>10</small></div><div class="gt" style="--i:8"><small>11</small></div><div class="gt" style="--i:11"><small>12</small></div>
+    </div>
+    <div class="grid-cap"><span>Parrilla mensual</span><span>12 contenidos · en producción</span></div>
+  </div>
+</div></header>
+
+<div class="marq" aria-hidden="true"><div class="tr">
+  <span>Estrategia de contenido</span><span>Reels</span><span>Historias</span><span>Fotografía</span><span>Edición de video</span><span>Cubrimiento de eventos</span><span>Pauta digital</span>
+  <span>Estrategia de contenido</span><span>Reels</span><span>Historias</span><span>Fotografía</span><span>Edición de video</span><span>Cubrimiento de eventos</span><span>Pauta digital</span>
+</div></div>
+
+<section id="metodo" class="pad"><div class="wrap">
+  <div class="head"><div><div class="kicker rv">Cómo trabajamos</div><h2 class="rv" style="--d:1">Colaboración <br>+ <em>laboratorio.</em></h2></div>
+  <p class="lead rv" style="--d:2">Tu marca es nuestra socia. Pensamos el contenido para vender, no solo para verse bien, y lo ajustamos con lo que dicen los resultados.</p></div>
+  <div class="proc-line" id="pl"></div>
+  <div class="steps">
+    <div class="step rv"><span class="n">01</span><h3>Estructura</h3><p>Cada mes armamos la parrilla: qué se graba, con qué gancho y qué objetivo tiene cada pieza.</p></div>
+    <div class="step rv" style="--d:2"><span class="n">02</span><h3>Producción</h3><p>Visitas de grabación y fotografía en tu negocio, con el material pensado desde la estructura.</p></div>
+    <div class="step rv" style="--d:4"><span class="n">03</span><h3>Edición y entrega</h3><p>Edición profesional con ritmo, color y acabado. Todo pasa por una auditoría antes de llegar a ti.</p></div>
+  </div>
+</div></section>
+
+<section id="portfolio" class="pad pfol"><div class="wrap">
+  <div class="head"><div><div class="kicker rv">Portfolio</div><h2 class="rv" style="--d:1">Así se ve <br>el <em>trabajo.</em></h2></div>
+  <p class="lead rv" style="--d:2">Fotografía de producto pensada para que el plato se antoje antes de llegar a la mesa. Luz, estilismo y edición de principio a fin.</p></div>
+  <div class="pf-meta rv"><span><b>Waffit &amp; Brunch</b> · Edición navideña</span><span>Fotografía de producto</span><span>Diciembre 2026</span></div>
+  <div class="pf-grid"><figure class="pf rv" style="--d:0"><button type="button" data-src="img/portfolio/navidad-IMG_7681.jpg" aria-label="Ampliar: Torta de chocolate navideña con coronas de crema verde"><img src="img/portfolio/navidad-IMG_7681.jpg" alt="Torta de chocolate navideña con coronas de crema verde" width="1066" height="1600" loading="lazy" decoding="async"></button></figure><figure class="pf rv" style="--d:1"><button type="button" data-src="img/portfolio/navidad-IMG_7717.jpg" aria-label="Ampliar: Torta tronco de chocolate con decoración verde"><img src="img/portfolio/navidad-IMG_7717.jpg" alt="Torta tronco de chocolate con decoración verde" width="1600" height="1066" loading="lazy" decoding="async"></button></figure><figure class="pf rv" style="--d:2"><button type="button" data-src="img/portfolio/navidad-IMG_7860.jpg" aria-label="Ampliar: Tres profiteroles navideños sobre tabla"><img src="img/portfolio/navidad-IMG_7860.jpg" alt="Tres profiteroles navideños sobre tabla" width="1066" height="1600" loading="lazy" decoding="async"></button></figure><figure class="pf rv" style="--d:0"><button type="button" data-src="img/portfolio/navidad-IMG_7918.jpg" aria-label="Ampliar: Pan relleno de jamón y aceitunas, cortado"><img src="img/portfolio/navidad-IMG_7918.jpg" alt="Pan relleno de jamón y aceitunas, cortado" width="1600" height="1066" loading="lazy" decoding="async"></button></figure><figure class="pf rv" style="--d:1"><button type="button" data-src="img/portfolio/navidad-IMG_7763.jpg" aria-label="Ampliar: Torta de arándanos con crema"><img src="img/portfolio/navidad-IMG_7763.jpg" alt="Torta de arándanos con crema" width="1066" height="1600" loading="lazy" decoding="async"></button></figure><figure class="pf rv" style="--d:2"><button type="button" data-src="img/portfolio/navidad-IMG_7981.jpg" aria-label="Ampliar: Croissants glaseados de chocolate, fresa, arándano y pistacho"><img src="img/portfolio/navidad-IMG_7981.jpg" alt="Croissants glaseados de chocolate, fresa, arándano y pistacho" width="1066" height="1600" loading="lazy" decoding="async"></button></figure><figure class="pf rv" style="--d:0"><button type="button" data-src="img/portfolio/navidad-IMG_7787.jpg" aria-label="Ampliar: Tamal y pasabocas navideños en plato"><img src="img/portfolio/navidad-IMG_7787.jpg" alt="Tamal y pasabocas navideños en plato" width="1066" height="1600" loading="lazy" decoding="async"></button></figure><figure class="pf rv" style="--d:1"><button type="button" data-src="img/portfolio/navidad-IMG_7968.jpg" aria-label="Ampliar: Cuatro croissants navideños sobre tabla de madera"><img src="img/portfolio/navidad-IMG_7968.jpg" alt="Cuatro croissants navideños sobre tabla de madera" width="1600" height="1066" loading="lazy" decoding="async"></button></figure><figure class="pf rv" style="--d:2"><button type="button" data-src="img/portfolio/navidad-IMG_7942.jpg" aria-label="Ampliar: Profiterol de chocolate con crema"><img src="img/portfolio/navidad-IMG_7942.jpg" alt="Profiterol de chocolate con crema" width="1066" height="1600" loading="lazy" decoding="async"></button></figure><figure class="pf rv" style="--d:0"><button type="button" data-src="img/portfolio/navidad-IMG_7744.jpg" aria-label="Ampliar: Torta verde con decoración de Navidad"><img src="img/portfolio/navidad-IMG_7744.jpg" alt="Torta verde con decoración de Navidad" width="1066" height="1600" loading="lazy" decoding="async"></button></figure><figure class="pf rv" style="--d:1"><button type="button" data-src="img/portfolio/navidad-IMG_7828.jpg" aria-label="Ampliar: Buñuelos con salsa en plato de cerámica"><img src="img/portfolio/navidad-IMG_7828.jpg" alt="Buñuelos con salsa en plato de cerámica" width="1600" height="1066" loading="lazy" decoding="async"></button></figure><figure class="pf rv" style="--d:2"><button type="button" data-src="img/portfolio/navidad-IMG_8032.jpg" aria-label="Ampliar: Plato navideño con pan relleno y ensaladilla"><img src="img/portfolio/navidad-IMG_8032.jpg" alt="Plato navideño con pan relleno y ensaladilla" width="1066" height="1600" loading="lazy" decoding="async"></button></figure><figure class="pf rv" style="--d:0"><button type="button" data-src="img/portfolio/navidad-IMG_7867.jpg" aria-label="Ampliar: Profiteroles de chocolate, caramelo y crema"><img src="img/portfolio/navidad-IMG_7867.jpg" alt="Profiteroles de chocolate, caramelo y crema" width="1066" height="1600" loading="lazy" decoding="async"></button></figure><figure class="pf rv" style="--d:1"><button type="button" data-src="img/portfolio/navidad-IMG_7931.jpg" aria-label="Ampliar: Profiterol de caramelo sobre plato amarillo"><img src="img/portfolio/navidad-IMG_7931.jpg" alt="Profiterol de caramelo sobre plato amarillo" width="1066" height="1600" loading="lazy" decoding="async"></button></figure><figure class="pf rv" style="--d:2"><button type="button" data-src="img/portfolio/navidad-IMG_7890.jpg" aria-label="Ampliar: Pan navideño trenzado sobre tabla"><img src="img/portfolio/navidad-IMG_7890.jpg" alt="Pan navideño trenzado sobre tabla" width="1066" height="1600" loading="lazy" decoding="async"></button></figure><figure class="pf rv" style="--d:0"><button type="button" data-src="img/portfolio/navidad-IMG_7951.jpg" aria-label="Ampliar: Profiterol de chocolate sobre plato rosado"><img src="img/portfolio/navidad-IMG_7951.jpg" alt="Profiterol de chocolate sobre plato rosado" width="1066" height="1600" loading="lazy" decoding="async"></button></figure></div>
+  <div class="pf-meta rv pf-sec"><span><b>Waffit &amp; Brunch</b> · Nuevas bebidas</span><span>Fotografía de producto y lifestyle</span><span>Sesión de bebidas</span></div>
+  <div class="pf-grid"><figure class="pf rv" style="--d:0"><button type="button" data-src="img/portfolio/bebidas-DSC0941.jpg" aria-label="Ampliar: Vaso Waffit con café frío, crema y mango"><img src="img/portfolio/bebidas-DSC0941.jpg" alt="Vaso Waffit con café frío, crema y mango" width="1067" height="1600" loading="lazy" decoding="async"></button></figure><figure class="pf rv" style="--d:1"><button type="button" data-src="img/portfolio/bebidas-DSC0992.jpg" aria-label="Ampliar: Detalle del vaso de bebida con mango"><img src="img/portfolio/bebidas-DSC0992.jpg" alt="Detalle del vaso de bebida con mango" width="1067" height="1600" loading="lazy" decoding="async"></button></figure><figure class="pf rv" style="--d:2"><button type="button" data-src="img/portfolio/bebidas-DSC1054.jpg" aria-label="Ampliar: Bebida fría con granola y capas de café"><img src="img/portfolio/bebidas-DSC1054.jpg" alt="Bebida fría con granola y capas de café" width="1067" height="1600" loading="lazy" decoding="async"></button></figure><figure class="pf rv" style="--d:0"><button type="button" data-src="img/portfolio/bebidas-DSC1105.jpg" aria-label="Ampliar: Vaso de bebida con caramelo y topping"><img src="img/portfolio/bebidas-DSC1105.jpg" alt="Vaso de bebida con caramelo y topping" width="1067" height="1600" loading="lazy" decoding="async"></button></figure><figure class="pf rv" style="--d:1"><button type="button" data-src="img/portfolio/bebidas-DSC1226.jpg" aria-label="Ampliar: Bebida rosada con arándanos"><img src="img/portfolio/bebidas-DSC1226.jpg" alt="Bebida rosada con arándanos" width="1067" height="1600" loading="lazy" decoding="async"></button></figure><figure class="pf rv" style="--d:2"><button type="button" data-src="img/portfolio/bebidas-DSC1146.jpg" aria-label="Ampliar: Dos bebidas de pistacho en vasos Waffit"><img src="img/portfolio/bebidas-DSC1146.jpg" alt="Dos bebidas de pistacho en vasos Waffit" width="1067" height="1600" loading="lazy" decoding="async"></button></figure><figure class="pf rv" style="--d:0"><button type="button" data-src="img/portfolio/bebidas-DSC1134.jpg" aria-label="Ampliar: Bebidas de pistacho sostenidas con una sonrisa"><img src="img/portfolio/bebidas-DSC1134.jpg" alt="Bebidas de pistacho sostenidas con una sonrisa" width="1067" height="1600" loading="lazy" decoding="async"></button></figure><figure class="pf rv" style="--d:1"><button type="button" data-src="img/portfolio/bebidas-DSC1203.jpg" aria-label="Ampliar: Bebida rosada con arándanos en manos de modelo"><img src="img/portfolio/bebidas-DSC1203.jpg" alt="Bebida rosada con arándanos en manos de modelo" width="1067" height="1600" loading="lazy" decoding="async"></button></figure><figure class="pf rv" style="--d:2"><button type="button" data-src="img/portfolio/bebidas-DSC1124.jpg" aria-label="Ampliar: Dos amigas con bebidas de pistacho"><img src="img/portfolio/bebidas-DSC1124.jpg" alt="Dos amigas con bebidas de pistacho" width="1067" height="1600" loading="lazy" decoding="async"></button></figure><figure class="pf rv" style="--d:0"><button type="button" data-src="img/portfolio/bebidas-DSC0948.jpg" aria-label="Ampliar: Modelo sosteniendo una bebida Waffit"><img src="img/portfolio/bebidas-DSC0948.jpg" alt="Modelo sosteniendo una bebida Waffit" width="1067" height="1600" loading="lazy" decoding="async"></button></figure><figure class="pf rv" style="--d:1"><button type="button" data-src="img/portfolio/bebidas-DSC1263.jpg" aria-label="Ampliar: Manos sosteniendo un vaso con pitillo"><img src="img/portfolio/bebidas-DSC1263.jpg" alt="Manos sosteniendo un vaso con pitillo" width="1067" height="1600" loading="lazy" decoding="async"></button></figure><figure class="pf rv" style="--d:2"><button type="button" data-src="img/portfolio/bebidas-DSC1117.jpg" aria-label="Ampliar: Primer plano del vaso Waffit & Brunch"><img src="img/portfolio/bebidas-DSC1117.jpg" alt="Primer plano del vaso Waffit & Brunch" width="1067" height="1600" loading="lazy" decoding="async"></button></figure></div>
+  <div class="pf-cta rv"><p>¿Quieres que tu marca se vea así? Cuéntanos qué vendes y armamos la sesión.</p><a class="btn red" href="#contacto">Cotizar una sesión <span class="ar">→</span></a></div>
+</div></section>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto ampliada"><button class="x" type="button" aria-label="Cerrar">×</button><img alt=""></div>
+
+<section id="clientes" class="pad cli"><div class="wrap">
+  <div class="head"><div><div class="kicker rv">Clientes</div><h2 class="rv" style="--d:1">Marcas que <br>ya confían en <em>CoLab.</em></h2></div>
+  <p class="lead rv" style="--d:2">Negocios y marcas personales con los que hemos trabajado contenido, fotografía y estrategia.</p></div>
+  <div class="cli-grid">
+    <a class="cli-c rv" style="--d:0" href="https://instagram.com/waffit.co" target="_blank" rel="noopener" aria-label="Waffit &amp; Brunch en Instagram">
+      <div class="cli-top"><span class="ring"><img src="img/clientes/waffit.co.jpg" alt="Foto de perfil de Waffit &amp; Brunch" width="160" height="160" loading="lazy"></span>
+        <div class="cli-id"><span class="cli-n">Waffit&nbsp;&amp;&nbsp;Brunch<svg class="vf" viewBox="0 0 24 24" role="img" aria-label="Cuenta verificada"><title>Cuenta verificada</title><path fill="#0095F6" d="M12 1.6l2.6 1.9 3.2-.1 1 3 2.6 1.9-1 3 1 3-2.6 1.9-1 3-3.2-.1L12 22.4l-2.6-1.9-3.2.1-1-3-2.6-1.9 1-3-1-3 2.6-1.9 1-3 3.2.1z"/><path fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M7.6 12.3l3.3 3.2 5.6-6.4"/></svg></span><span class="cli-h">@waffit.co</span></div><span class="cli-ig" aria-hidden="true">↗</span></div>
+      <p class="cli-cat">Brunch, waffles y café · Cúcuta</p>
+      <dl class="cli-st"><div><dt>Seguidores</dt><dd>33K</dd></div><div><dt>Publicaciones</dt><dd>563</dd></div></dl>
+    </a>
+    <a class="cli-c rv" style="--d:1" href="https://instagram.com/tcanalista" target="_blank" rel="noopener" aria-label="TC Analista en Instagram">
+      <div class="cli-top"><span class="ring"><img src="img/clientes/tcanalista.jpg" alt="Foto de perfil de TC Analista" width="160" height="160" loading="lazy"></span>
+        <div class="cli-id"><span class="cli-n">TC Analista<svg class="vf" viewBox="0 0 24 24" role="img" aria-label="Cuenta verificada"><title>Cuenta verificada</title><path fill="#0095F6" d="M12 1.6l2.6 1.9 3.2-.1 1 3 2.6 1.9-1 3 1 3-2.6 1.9-1 3-3.2-.1L12 22.4l-2.6-1.9-3.2.1-1-3-2.6-1.9 1-3-1-3 2.6-1.9 1-3 3.2.1z"/><path fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M7.6 12.3l3.3 3.2 5.6-6.4"/></svg></span><span class="cli-h">@tcanalista</span></div><span class="cli-ig" aria-hidden="true">↗</span></div>
+      <p class="cli-cat">Marca personal · Análisis deportivo</p>
+      <dl class="cli-st"><div><dt>Seguidores</dt><dd>57K</dd></div><div><dt>Publicaciones</dt><dd>152</dd></div></dl>
+    </a>
+    <a class="cli-c rv" style="--d:2" href="https://instagram.com/mashawicucuta" target="_blank" rel="noopener" aria-label="Mashawi en Instagram">
+      <div class="cli-top"><span class="ring"><img src="img/clientes/mashawicucuta.jpg" alt="Foto de perfil de Mashawi" width="160" height="160" loading="lazy"></span>
+        <div class="cli-id"><span class="cli-n">Mashawi<svg class="vf" viewBox="0 0 24 24" role="img" aria-label="Cuenta verificada"><title>Cuenta verificada</title><path fill="#0095F6" d="M12 1.6l2.6 1.9 3.2-.1 1 3 2.6 1.9-1 3 1 3-2.6 1.9-1 3-3.2-.1L12 22.4l-2.6-1.9-3.2.1-1-3-2.6-1.9 1-3-1-3 2.6-1.9 1-3 3.2.1z"/><path fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M7.6 12.3l3.3 3.2 5.6-6.4"/></svg></span><span class="cli-h">@mashawicucuta</span></div><span class="cli-ig" aria-hidden="true">↗</span></div>
+      <p class="cli-cat">Comida árabe · Cúcuta</p>
+      <dl class="cli-st"><div><dt>Seguidores</dt><dd>18K</dd></div><div><dt>Publicaciones</dt><dd>434</dd></div></dl>
+    </a>
+    </div>
+  <p class="cli-note rv">Datos públicos de Instagram a 4 de diciembre de 2026.</p>
+</div></section>
+
+<section id="marcas" class="pad" style="background:var(--bone)"><div class="wrap">
+  <div class="head"><div><div class="kicker rv">Paquetes para marcas</div><h2 class="rv" style="--d:1">Elige tu <em>ritmo</em><br>de crecimiento.</h2></div>
+  <p class="lead rv" style="--d:2">Para negocios y marcas que quieren una presencia constante en redes, con producción en sitio y estrategia incluida.</p></div>
+  <div class="pk four">
+    <article class="card rv">
+      <span class="tag">Para arrancar</span><h3>Básico</h3>
+      <div class="price"><sup>$</sup>1.500.000<small>/ mes</small></div>
+      <div class="hl"><div><b>6</b><span>contenidos al mes</span></div><div><b>Sin</b><span>historias</span></div><div><b>2</b><span>visitas al mes</span></div></div>
+      <ul class="ck"><li>Estrategia y parrilla de contenido</li><li>Producción y edición de las piezas</li><li>Contenido entregado ya editado y listo para publicar</li><li>Fotos de producto</li><li class="x">Sin historias</li><li class="x">Sin nube de material crudo</li><li class="x">Sin gestor de pauta (Ads)</li></ul>
+      <a class="btn" href="#contacto">Quiero este paquete <span class="ar">→</span></a>
+    </article>
+    <article class="card rv" style="--d:1">
+      <span class="tag">Para empezar</span><h3>Esencial</h3>
+      <div class="price"><sup>$</sup>2.000.000<small>/ mes</small></div>
+      <div class="hl"><div><b>8</b><span>contenidos al mes</span></div><div><b>3</b><span>historias por semana</span></div><div><b>2</b><span>visitas al mes</span></div></div>
+      <ul class="ck"><li>Estrategia y parrilla de contenido</li><li>Producción y edición de las piezas</li><li>Fotos de producto</li><li class="x">Sin nube de material crudo</li><li class="x">Gestor de pauta (Ads) a cargo del cliente</li><li class="x">Presupuesto de pauta aportado por el cliente</li></ul>
+      <a class="btn" href="#contacto">Quiero este paquete <span class="ar">→</span></a>
+    </article>
+    <article class="card hot rv" style="--d:2">
+      <span class="pop">El más elegido</span>
+      <span class="tag">Para crecer</span><h3>Crecimiento</h3>
+      <div class="price"><sup>$</sup>3.500.000<small>/ mes</small></div>
+      <div class="hl"><div><b>12</b><span>contenidos al mes</span></div><div><b>Diarias</b><span>historias</span></div><div><b>3</b><span>visitas al mes</span></div></div>
+      <ul class="ck"><li>Todo lo del paquete Esencial</li><li>+1 cubrimiento de evento o fecha especial</li><li>Gestor de pauta (Ads) cubierto por CoLab</li><li>Reuniones creativas con el equipo de CoLab</li><li>Nube en Google Drive organizada: todo el material crudo (videos y fotos) a tu disposición para tus historias y diseños</li><li class="x">Presupuesto de pauta aportado por el cliente</li></ul>
+      <a class="btn" href="#contacto">Quiero este paquete <span class="ar">→</span></a>
+    </article>
+    <article class="card rv" style="--d:3">
+      <span class="tag">Para escalar</span><h3>Escala</h3>
+      <div class="price"><sup>$</sup>5.000.000<small>/ mes</small></div>
+      <div class="hl"><div><b>16</b><span>contenidos al mes</span></div><div><b>Diarias</b><span>historias</span></div><div><b>4</b><span>visitas al mes</span></div></div>
+      <ul class="ck"><li>Todo lo del paquete Crecimiento</li><li>+2 cubrimientos de evento o fecha especial</li><li>Gestor de pauta (Ads) cubierto por CoLab</li><li>Reuniones creativas con el equipo de CoLab</li><li>Nube en Google Drive organizada: todo el material crudo (videos y fotos) a tu disposición para tus historias y diseños</li><li class="x">Presupuesto de pauta aportado por el cliente</li><li class="gift">$300.000 de pauta de regalo el primer mes</li></ul>
+      <a class="btn" href="#contacto">Quiero este paquete <span class="ar">→</span></a>
+    </article>
+  </div>
+  <p class="note rv">Precios mensuales en pesos colombianos. El presupuesto de pauta lo define y paga el cliente directamente a la plataforma.</p>
+</div></section>
+
+<section id="corporativo" class="pad dark corp"><div class="wrap">
+  <div class="head"><div><div class="kicker rv">Paquetes corporativos</div><h2 class="rv" style="--d:1">Contenido <em>trabajado</em><br>para empresas.</h2></div>
+  <p class="lead rv" style="--d:2">Para clínicas, consultorios y empresas que quieren una estrategia de contenido ejecutada con cuidado: cada pieza se piensa, se guioniza y se revisa contigo.</p></div>
+  <div class="pk">
+    <article class="card rv">
+      <span class="tag">Corporativo</span><h3>Corporativo Pro</h3>
+      <div class="price"><sup>$</sup>3.500.000<small>/ mes</small></div>
+      <div class="hl" style="grid-template-columns:1fr 1fr"><div><b>8</b><span>contenidos trabajados al mes</span></div><div><b>1</b><span>sesión de grabación al mes</span></div></div>
+      <ul class="ck"><li>Estrategia y parrilla mensual</li><li>Guion de cada pieza, revisado contigo antes de grabar</li><li>Edición profesional</li><li>Informe mensual de resultados</li></ul>
+      <a class="btn" href="#contacto">Cotizar <span class="ar">→</span></a>
+    </article>
+    <article class="card feat rv" style="--d:1">
+      <span class="tag">Corporativo</span><h3>Corporativo Premium</h3>
+      <div class="price"><sup>$</sup>5.000.000<small>/ mes</small></div>
+      <div class="hl" style="grid-template-columns:1fr 1fr"><div><b>12</b><span>contenidos trabajados al mes</span></div><div><b>2</b><span>sesiones de grabación al mes</span></div></div>
+      <ul class="ck"><li>Todo lo del Corporativo Pro</li><li>Mayor profundidad en cada pieza y más variedad de formatos</li><li>Seguimiento y ajustes de estrategia durante el mes</li><li class="gift">$300.000 de pauta de regalo el primer mes</li></ul>
+      <a class="btn" href="#contacto">Cotizar <span class="ar">→</span></a>
+    </article>
+  </div>
+  <div class="who rv"><span>Clínicas</span><span>Consultorios</span><span>Empresas de servicios</span><span>Marcas con equipo propio de marketing</span></div>
+</div></section>
+
+<section id="servicios" class="pad"><div class="wrap">
+  <div class="head"><div><div class="kicker rv">Servicios puntuales</div><h2 class="rv" style="--d:1">Tú tienes la idea.<br>Nosotros la <em>ejecutamos.</em></h2></div>
+  <p class="lead rv" style="--d:2">Para quien ya sabe qué quiere crear y necesita a alguien que lo grabe, lo edite o lo estructure. Mínimo 3 contenidos por servicio. Todos están abiertos a cotización.</p></div>
+  <div class="sv">
+    <article class="svc rv"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></div>
+      <h3>Sesión de grabación</h3><p>Vamos a tu negocio con equipo profesional y grabamos el material de los videos que quieras crear.</p>
+      <div class="tiers"><div><span>3 contenidos</span><b>$450.000</b></div><div><span>6 contenidos</span><b>$800.000</b></div><div><span>12 contenidos · sesión mensual</span><b>$1.500.000</b></div></div></article>
+    <article class="svc rv" style="--d:1"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div>
+      <h3>Sesión de fotos</h3><p>Fotografía de producto, equipo o espacio, editada y lista para tus redes y tu catálogo.</p>
+      <div class="tiers"><div><span>20 fotos editadas</span><b>$350.000</b></div><div><span>40 fotos editadas</span><b>$600.000</b></div><div><span>80 fotos editadas</span><b>$1.000.000</b></div></div></article>
+    <article class="svc rv" style="--d:2"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.12 15.88M14.47 14.48L20 20M8.12 8.12L12 12"/></svg></div>
+      <h3>Edición de video</h3><p>Tú grabas, nosotros editamos: ritmo, color, subtítulos y acabado profesional.</p>
+      <div class="tiers"><div><span>3 videos</span><b>$240.000</b></div><div><span>6 videos</span><b>$450.000</b></div><div><span>12 videos</span><b>$840.000</b></div></div></article>
+    <article class="svc rv"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+      <h3>Cubrimiento de eventos</h3><p>Lanzamientos, aperturas y fechas especiales cubiertos en foto y video, con entrega editada.</p>
+      <div class="tiers"><div><span>Medio día (hasta 4 h)</span><b>$600.000</b></div><div><span>Día completo</span><b>$1.000.000</b></div><div><span>Día completo + 3 contenidos editados</span><b>$1.400.000</b></div></div></article>
+    <article class="svc wide rv" style="--d:1">
+      <div class="l"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div>
+        <h3>Estructura de contenido mensual</h3><p>Nosotros pensamos el mes y tú solo ejecutas. Recibes la parrilla completa con cada idea, gancho y objetivo.</p>
+        <ul><li>12 videos al mes</li><li>Gancho y objetivos por pieza</li><li>Calendario de publicación</li><li>Sesiones con nosotros como guía para ejecutar el contenido</li></ul></div>
+      <div class="r"><div class="price"><sup>$</sup>1.500.000<small>/ mes</small></div><a class="btn red" href="#contacto" style="margin-top:22px">Cotizar <span class="ar">→</span></a></div>
+    </article>
+  </div>
+  <p class="note rv">Los precios son de referencia. Si tu proyecto necesita otra cantidad de piezas, cotizamos a tu medida.</p>
+</div></section>
+
+<section id="contacto" class="end"><div class="wrap">
+  <div class="kicker rv" style="justify-content:center">Empecemos</div>
+  <h2 class="rv" style="--d:1">Cuéntanos tu <em>idea.</em></h2>
+  <p class="lead rv" style="--d:2">Escríbenos y armamos la propuesta que mejor se ajuste a tu marca. Respondemos por WhatsApp.</p>
+  <div class="cta rv" style="--d:3"><a class="btn red" href="https://wa.me/573004669565?text=Hola%20CoLab%2C%20quiero%20cotizar" target="_blank" rel="noopener">Escribir por WhatsApp <span class="ar">→</span></a><a class="btn ghost" href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a></div>
+  <div class="logo big" aria-hidden="true">Co<i></i>lab</div>
+</div></section>
+<footer><div class="wrap"><span>© 2026 CoLab · Cúcuta, Colombia</span><span>Contenido que vende, probado.</span></div></footer>
+
+<script>
+const nav=document.getElementById('nav');
+const onS=()=>nav.classList.toggle('on',scrollY>24);onS();addEventListener('scroll',onS,{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.rv,.proc-line').forEach(el=>io.observe(el));
+
+const lb=document.getElementById('lb'),lbi=lb.querySelector('img');
+document.querySelectorAll('.pf button').forEach(b=>b.addEventListener('click',()=>{lbi.src=b.dataset.src;lbi.alt=b.querySelector('img').alt;lb.classList.add('on')}));
+const cl=()=>{lb.classList.remove('on');lbi.removeAttribute('src')};
+lb.addEventListener('click',cl);addEventListener('keydown',e=>{if(e.key==='Escape')cl()});
+</script>
+</body>
+</html>
